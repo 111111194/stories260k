@@ -2,7 +2,17 @@
 
 [打开演示](https://111111194.github.io/stories260k/) · [查看 BSC 主网清单](https://bscscan.com/tx/0xa1365dcd81edeb61f1a120340a2aa17e4991528d5c4a2b0ac4d5f9e8c8c7ff35) · [阅读完整网页源码](index.html)
 
-如果模型下载站消失了，只留下一笔交易的哈希，还能把模型找回来吗？
+## 如果有一天，下载开源模型也要先做 KYC？
+
+2026 年 12 月 9 日，美国两名众议员提出 TRACE Act，在提案说明中点名了 Hugging Face 和 GitHub。按草案，用户下载特定模型前，平台须收集并保存姓名、所在国家、所属机构等信息，还要验证邮箱和手机号。
+
+截至 2026 年 12 月 14 日，这项类似 KYC（身份核验）的要求仍处于提案阶段。它只涉及符合草案条件的模型，Hugging Face 并未因此对所有开源模型实行下载实名制。
+
+草案对基础模型的界定同时考虑来源及参数规模、指定情况或用途等条件。可参阅[提案人公告](https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools)及[草案原文，第 2、8、9 页](https://d12t4t5x3vyizu.cloudfront.net/gottheimer.house.gov/uploads/2026/12/TRACE_Act_xml.pdf)。
+
+一份模型可以按开放许可分享，但如果下载入口变了，谁还能拿到同一份文件？我们选了一个会写故事的小模型，试着给它多留一条可独立验证的分发路径。
+
+## 一笔交易能找回整个模型吗？
 
 我们用一个能写英文故事的小模型做了实验。把压缩包拆成 23 份，分别写进 BNB Smart Chain 的交易输入。第 24 笔交易保存一张清单，记录每份数据的位置和整个文件的指纹。浏览器从清单出发，找回原文件，在本机完成推理。
 

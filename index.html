@@ -1,0 +1,252 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>stories260k</title><meta name="description" content="用一笔清单交易找回 23 份模型数据，校验后在浏览器本地写英文故事。"><meta name="referrer" content="no-referrer">
+<style>
+:root{--gold:#ffcf43;--ink:#f7f6ef;--grey:#adb0b6;--line:#303135;color-scheme:dark}*{box-sizing:border-box}body{background:#0b0c0e;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:auto;width:min(1160px,92vw)}
+button,input,a{font:inherit;color:inherit}a,button,summary{cursor:pointer}button,a{transition:.2s}button{background:none;border:0;padding:0}button:hover,a:hover,summary:hover{color:var(--gold)}button:disabled{opacity:.54;cursor:default}a{text-underline-offset:4px}h1,h2,p{margin:0}header,.row,footer,.actions,.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}header{height:76px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;font:750 24px Arial;letter-spacing:-1px;gap:9px}.brand svg{width:31px}.tools{font-size:13px}.tools button{border:1px solid #3a3b40;border-radius:24px;padding:7px 15px;display:flex;align-items:center;gap:8px}.tools button[aria-pressed=true]{color:var(--gold);border-color:#7a6028}.tools i{display:inline-block;width:2px;height:14px;background:currentColor;box-shadow:-4px 0 0 currentColor,4px 0 0 currentColor;transform:scaleY(.4);margin:0 5px}
+[aria-pressed=true] i{animation:sound .54s infinite alternate}@keyframes sound{to{transform:scaleY(1);box-shadow:-4px 0 0 currentColor,4px 0 0 currentColor}}
+#hero{display:grid;grid-template-columns:52% 48%;align-items:center;min-height:400px;position:relative;padding:10px 0 20px}.mono,code,.tag,#cells a,.num{font-family:'SF Mono',Menlo,monospace}.tag,.num{font-size:12px;color:var(--gold);letter-spacing:1.4px}.tag:before{content:'';display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:var(--gold);margin-right:11px;box-shadow:0 0 12px #fac53988}h1{font-size:clamp(44px,5vw,70px);line-height:1.12;letter-spacing:-2.6px;margin:18px 0}em{color:var(--gold);font-style:normal}#hero p{color:#bcbdc2;font-size:16px;max-width:465px;line-height:1.8}.actions{margin-top:24px;gap:22px}.primary{color:#151109;background:var(--gold);font-weight:700;border-radius:9px;padding:12px 22px}.primary:hover:enabled{color:#000;background:#ffe186;box-shadow:0 0 26px #ffd05020;transform:translateY(-2px)}.actions a{text-decoration:none;font-size:14px}
+#art{width:100%;overflow:visible;filter:drop-shadow(0 6px 32px #f6ad1115)}#glyph{animation:float 5s ease-in-out infinite;transform-origin:265px 165px}.orbit{animation:run 26s linear infinite}.flame{animation:blink 3s ease-in-out infinite alternate}
+@keyframes float{50%{transform:translateY(-10px)}}@keyframes run{to{stroke-dashoffset:-500}}@keyframes blink{to{opacity:.21}}
+#lower{display:grid;grid-template-columns:1.13fr 1fr;gap:16px}.card,details{background:linear-gradient(120deg,#181a1e,#131416);border:1px solid var(--line);border-radius:18px;padding:26px;min-width:0}h2{font-size:21px;letter-spacing:-.4px}.badge{font-size:12px;padding:4px 10px;color:#f4cc66;background:#382f1c;border-radius:6px}.note,.sub,footer,details p{font-size:13px;color:var(--grey)}.note,details p{margin:6px 0 16px}.text,#download{font-size:13px;color:var(--gold)}form{display:flex;gap:6px;background:#0d0e10;border:1px solid #383a3d;padding:5px;border-radius:12px}input{flex:1;min-width:0;border:0;background:none;padding:0 10px;font:18px Georgia}form button.primary{padding:8px 16px;font-size:14px}#paper{font:19px/1.52 Georgia;min-height:142px;padding:18px 2px;white-space:pre-wrap;overflow-wrap:anywhere}#seed{color:var(--gold)}#hint{font-size:12px;color:var(--grey)}
+#cells{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:18px;margin-bottom:14px}#cells a{text-decoration:none;cursor:default;text-align:center;line-height:40px;font-size:13px;border:1px solid #3c4045;color:#acafb3;border-radius:6px;background:#202226}#cells a[href]{cursor:pointer}#cells a.ok{background:#372e19;color:#ffd765;border-color:#665221;animation:lit .5s}#cells a.ok:last-child{background:var(--gold);color:#16110a}#cells a[href]:hover{border-color:var(--gold);transform:translateY(-2px)}@keyframes lit{from{box-shadow:0 0 16px #ffc83588;background:#fff0a1}}.line{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}#warning{font-size:13px;color:#ffc799}.sub{overflow-wrap:anywhere}code{font-size:13px;overflow-wrap:anywhere}details{margin-top:16px;padding:18px 26px}summary{font-weight:600}#vision{text-align:center;padding:52px 12px;background:radial-gradient(ellipse at bottom,#e3a31d0d,transparent 65%)}#vision h2{font:600 29px/1.6 'Songti SC',serif;color:#ffdb78;letter-spacing:2px;margin:4px auto 12px}#vision p{color:#c7c7c3;text-wrap:balance;line-height:2}#vision .salute{color:#fff2ca;margin-top:12px}footer{border-top:1px solid var(--line);padding:20px 0 35px}#entry{margin:16px 0 0}#entry input{font:13px monospace}#entry[hidden]{display:none}.tiny{color:#a6a6a6;font-size:12px}.switch{display:flex;gap:6px}#mainbtn{color:#ddd}#mainbtn:hover{color:var(--gold)}
+@media(max-width:850px){#lower{grid-template-columns:1fr}#hero{grid-template-columns:1fr;min-height:0;padding:32px 0 4px}#art{height:242px;margin:auto}h1{font-size:clamp(37px,8vw,55px)}.card,details{padding:18px}header{height:auto;padding:16px 0;gap:10px}.brand{font-size:20px}.tools{gap:8px}.tools button{padding:6px 10px;font-size:12px}.tiny{display:none}#vision h2{font-size:23px}#vision p{font-size:14px}#cells{gap:4px}#cells a{line-height:33px}#hero p{font-size:15px}.actions{gap:14px}.primary{padding:12px 15px}.row{gap:8px}#paper{font-size:18px}#entry{flex-wrap:wrap}#entry input{width:100%;flex-basis:100%;padding:12px 6px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="#ffcf43"><path d="M2 5Q9 4 15 9V27Q9 22 2 23ZM30 5Q23 4 17 9V27Q23 22 30 23Z"/></svg>stories260k</div>
+<div class="tools"><span class="tiny">BNB SMART CHAIN　 /　只读</span><button id="mainbtn" aria-expanded="false">切换清单 ↗</button><button id="sound" aria-pressed="false"><i></i><span id="soundLabel">音效关</span></button></div></header>
+<main>
+<section id="mainbox" hidden><form id="entry"><input id="custom" aria-label="BSC 主网清单哈希" placeholder="粘贴 0x 开头的主网清单交易哈希" maxlength="66" required><button id="submitMain" class="primary">从主网取回</button><button type="button" id="back">回到测试网</button></form><p class="note" id="networkInfo">已默认使用主网清单。可在此输入同一模型的其他主网清单哈希。此页只读，不连接钱包。</p></section>
+<section id="hero"><div><div class="tag" id="tag">BSC MAINNET　/　链号 56</div><h1>从链上取回 <em>AI</em>，<br>写下你的故事。</h1>
+<p id="intro">23 份模型数据，1 张链上清单。浏览器把它们拼回一个会写英文故事的小模型，在你的设备上运行。</p>
+<div class="actions"><button class="primary" id="fetchBtn">从主网取回模型 ↓</button><a id="jump" href="#try">直接试写 ↘</a></div></div>
+<svg viewBox="0 0 530 390" id="art" role="img" aria-label="悬浮在 23 个分片上方的 金色故事书"><defs>
+<linearGradient id="metal" x2=".72" y2="1"><stop stop-color="#fff5bd"/><stop offset=".27" stop-color="#ffd451"/><stop offset=".6" stop-color="#ffb318"/><stop offset=".86" stop-color="#ffda64"/><stop offset="1" stop-color="#ffae04"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#7e4200"/><stop offset=".6" stop-color="#ce8200"/><stop offset="1" stop-color="#633300"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffc122" stop-opacity=".35"/><stop offset="1" stop-color="#ffac00" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".8" fill="#e7c163" opacity=".2"/></pattern>
+<path id="star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ffd550"/>
+<g id="tile"><path d="M-19 0V7L0 16 19 7V0" fill="#62400e" stroke="#a06a19"/><path d="M-19 0L0 9 19 0 0 -9Z" stroke="#e2ad37" fill="#3a2c15"/></g>
+<linearGradient id="page"><stop stop-color="#a1630e"/><stop offset=".14" stop-color="#ffca4f"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#efad27"/></linearGradient>
+</defs><rect width="530" height="390" fill="url(#dots)"/><ellipse cx="268" cy="207" rx="242" ry="175" fill="url(#glow)"/><circle cx="459" cy="309" r="0.7" fill="#ffd470" opacity="0.47"/><circle cx="292" cy="177" r="1.5" fill="#ffd470" opacity="0.99"/><circle cx="240" cy="141" r="0.7" fill="#ffd470" opacity="0.37"/><circle cx="59" cy="195" r="1.5" fill="#ffd470" opacity="0.26"/><circle cx="318" cy="129" r="0.7" fill="#ffd470" opacity="0.76"/><circle cx="132" cy="50" r="1.5" fill="#ffd470" opacity="0.56"/><circle cx="221" cy="38" r="0.7" fill="#ffd470" opacity="0.39"/><circle cx="151" cy="118" r="0.7" fill="#ffd470" opacity="0.61"/><circle cx="311" cy="134" r="1" fill="#ffd470" opacity="0.18"/><circle cx="222" cy="87" r="1.5" fill="#ffd470" opacity="0.98"/><circle cx="424" cy="132" r="1.5" fill="#ffd470" opacity="0.68"/><circle cx="122" cy="112" r="0.7" fill="#ffd470" opacity="0.55"/><circle cx="401" cy="350" r="1" fill="#ffd470" opacity="0.01"/><circle cx="370" cy="40" r="1.5" fill="#ffd470" opacity="0.37"/><circle cx="472" cy="313" r="1.5" fill="#ffd470" opacity="0.00"/><circle cx="308" cy="73" r="1.5" fill="#ffd470" opacity="0.50"/><circle cx="371" cy="207" r="1" fill="#ffd470" opacity="0.79"/><circle cx="124" cy="286" r="1" fill="#ffd470" opacity="0.55"/><circle cx="376" cy="45" r="1.5" fill="#ffd470" opacity="0.90"/><circle cx="117" cy="198" r="1.5" fill="#ffd470" opacity="0.47"/><circle cx="29" cy="120" r="1" fill="#ffd470" opacity="0.14"/><circle cx="153" cy="259" r="0.7" fill="#ffd470" opacity="0.91"/><circle cx="40" cy="332" r="1" fill="#ffd470" opacity="0.86"/><circle cx="108" cy="283" r="0.7" fill="#ffd470" opacity="0.05"/><circle cx="321" cy="170" r="1.5" fill="#ffd470" opacity="0.79"/><circle cx="149" cy="52" r="1.5" fill="#ffd470" opacity="0.48"/><circle cx="406" cy="298" r="1" fill="#ffd470" opacity="0.61"/><circle cx="54" cy="358" r="1.5" fill="#ffd470" opacity="0.67"/><circle cx="93" cy="107" r="1.5" fill="#ffd470" opacity="0.62"/><circle cx="429" cy="315" r="0.7" fill="#ffd470" opacity="0.52"/><circle cx="391" cy="33" r="0.7" fill="#ffd470" opacity="0.04"/><circle cx="377" cy="271" r="1" fill="#ffd470" opacity="0.11"/><circle cx="93" cy="46" r="1" fill="#ffd470" opacity="0.81"/><circle cx="101" cy="320" r="1.5" fill="#ffd470" opacity="0.81"/><circle cx="479" cy="81" r="1" fill="#ffd470" opacity="0.95"/><circle cx="464" cy="141" r="0.7" fill="#ffd470" opacity="0.59"/><circle cx="409" cy="183" r="0.7" fill="#ffd470" opacity="0.54"/><circle cx="485" cy="309" r="0.7" fill="#ffd470" opacity="0.92"/><circle cx="240" cy="227" r="1.5" fill="#ffd470" opacity="0.11"/><circle cx="423" cy="144" r="1" fill="#ffd470" opacity="0.10"/><circle cx="334" cy="352" r="0.7" fill="#ffd470" opacity="0.94"/><circle cx="123" cy="83" r="0.7" fill="#ffd470" opacity="0.65"/><circle cx="244" cy="297" r="1" fill="#ffd470" opacity="0.90"/><circle cx="421" cy="96" r="1.5" fill="#ffd470" opacity="0.56"/><circle cx="361" cy="300" r="1" fill="#ffd470" opacity="0.88"/><circle cx="433" cy="147" r="1.5" fill="#ffd470" opacity="0.06"/><circle cx="286" cy="253" r="1" fill="#ffd470" opacity="0.76"/><circle cx="476" cy="85" r="1" fill="#ffd470" opacity="0.76"/><circle cx="319" cy="180" r="0.7" fill="#ffd470" opacity="0.97"/><circle cx="89" cy="243" r="1.5" fill="#ffd470" opacity="0.36"/><circle cx="182" cy="120" r="1.5" fill="#ffd470" opacity="0.62"/><circle cx="35" cy="244" r="0.7" fill="#ffd470" opacity="0.43"/><circle cx="172" cy="156" r="1.5" fill="#ffd470" opacity="0.70"/><circle cx="482" cy="45" r="1" fill="#ffd470" opacity="0.87"/><circle cx="134" cy="225" r="1" fill="#ffd470" opacity="1.00"/><circle cx="440" cy="79" r="1.5" fill="#ffd470" opacity="0.99"/><circle cx="421" cy="153" r="0.7" fill="#ffd470" opacity="0.45"/><circle cx="459" cy="136" r="1" fill="#ffd470" opacity="0.01"/><circle cx="371" cy="36" r="1" fill="#ffd470" opacity="0.17"/><circle cx="395" cy="147" r="1.5" fill="#ffd470" opacity="0.09"/><circle cx="427" cy="103" r="1" fill="#ffd470" opacity="0.44"/><circle cx="383" cy="267" r="1" fill="#ffd470" opacity="0.94"/><circle cx="312" cy="319" r="1" fill="#ffd470" opacity="0.61"/><circle cx="492" cy="231" r="0.7" fill="#ffd470" opacity="0.14"/><circle cx="455" cy="264" r="1" fill="#ffd470" opacity="0.70"/><circle cx="82" cy="131" r="1" fill="#ffd470" opacity="0.88"/><circle cx="216" cy="36" r="0.7" fill="#ffd470" opacity="0.62"/><circle cx="189" cy="270" r="0.7" fill="#ffd470" opacity="0.65"/><circle cx="318" cy="188" r="0.7" fill="#ffd470" opacity="0.82"/><circle cx="266" cy="338" r="1.5" fill="#ffd470" opacity="0.57"/><circle cx="50" cy="75" r="1" fill="#ffd470" opacity="0.05"/><circle cx="209" cy="84" r="1" fill="#ffd470" opacity="0.53"/><circle cx="413" cy="206" r="1" fill="#ffd470" opacity="0.21"/><circle cx="196" cy="168" r="0.7" fill="#ffd470" opacity="0.75"/><circle cx="146" cy="171" r="0.7" fill="#ffd470" opacity="0.67"/><circle cx="345" cy="224" r="1" fill="#ffd470" opacity="0.38"/><circle cx="297" cy="271" r="1" fill="#ffd470" opacity="0.98"/><circle cx="310" cy="38" r="0.7" fill="#ffd470" opacity="0.97"/><circle cx="185" cy="209" r="0.7" fill="#ffd470" opacity="0.91"/><circle cx="63" cy="146" r="1" fill="#ffd470" opacity="0.81"/><circle cx="234" cy="119" r="0.7" fill="#ffd470" opacity="0.11"/><circle cx="156" cy="148" r="1" fill="#ffd470" opacity="0.02"/><circle cx="395" cy="302" r="0.7" fill="#ffd470" opacity="0.36"/><circle cx="238" cy="235" r="0.7" fill="#ffd470" opacity="0.54"/><circle cx="412" cy="165" r="0.7" fill="#ffd470" opacity="0.93"/><circle cx="433" cy="354" r="1.5" fill="#ffd470" opacity="0.55"/><g transform="rotate(-18 265 185)"><ellipse cx="265" cy="185" rx="230" ry="79" stroke="#ae812c" opacity=".46" fill="none"/><ellipse class="orbit" cx="265" cy="185" rx="230" ry="79" stroke="#ffda6d" stroke-width="3" stroke-dasharray="5 120" fill="none"/></g><g transform="rotate(18 265 185)"><ellipse cx="265" cy="185" rx="230" ry="79" stroke="#ae812c" opacity=".46" fill="none"/><ellipse class="orbit" cx="265" cy="185" rx="230" ry="79" stroke="#ffda6d" stroke-width="3" stroke-dasharray="5 120" fill="none"/></g><g transform="translate(265 309)"><path d="M-121 0V9L0 60 121 9V0" fill="#271b0e" stroke="#84530e"/><path d="M-121 0L0-51 121 0 0 51Z" fill="#201f1b" stroke="#efb83d"/></g><g transform="translate(265 296)"><path d="M-121 0V9L0 60 121 9V0" fill="#271b0e" stroke="#84530e"/><path d="M-121 0L0-51 121 0 0 51Z" fill="#201f1b" stroke="#efb83d"/></g><g transform="translate(265 283)"><path d="M-121 0V9L0 60 121 9V0" fill="#271b0e" stroke="#84530e"/><path d="M-121 0L0-51 121 0 0 51Z" fill="#201f1b" stroke="#efb83d"/></g><ellipse cx="265" cy="278" rx="150" ry="43" fill="url(#glow)"/><g id="shard0" transform="translate(467.0 267.0) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard1" transform="translate(459.5 288.9) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard2" transform="translate(437.6 309.1) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard3" transform="translate(402.9 326.2) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard4" transform="translate(357.9 338.9) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard5" transform="translate(306.1 346.3) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard6" transform="translate(251.2 347.8) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard7" transform="translate(197.4 343.3) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard8" transform="translate(148.5 333.2) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard9" transform="translate(108.3 318.1) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard10" transform="translate(79.7 299.3) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard11" transform="translate(64.9 278.0) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard12" transform="translate(64.9 256.0) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard13" transform="translate(79.7 234.7) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard14" transform="translate(108.3 215.9) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard15" transform="translate(148.5 200.8) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard16" transform="translate(197.4 190.7) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard17" transform="translate(251.2 186.2) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard18" transform="translate(306.1 187.7) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard19" transform="translate(357.9 195.1) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard20" transform="translate(402.9 207.8) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard21" transform="translate(437.6 224.9) scale(.62)" opacity=".6"><use href="#tile"/></g><g id="shard22" transform="translate(459.5 245.1) scale(.62)" opacity=".6"><use href="#tile"/></g><use class="flame" href="#star" x="90" y="132"/><use class="flame" href="#star" x="420" y="85"/><use class="flame" href="#star" x="391" y="212"/><use class="flame" href="#star" x="143" y="197"/><use class="flame" href="#star" x="300" y="51"/><g id="glyph"><g transform="translate(265 166) rotate(-7)" stroke-linejoin="round"><g transform="scale(-1 1)"><path d="M0 80Q48 44 124 59L124 -37Q58 -51 0 -8Z" fill="#5c390e" stroke="#ffce52" stroke-width="3"/><path d="M0 74Q47 39 117 53V-42Q48 -62 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q47 34 113 47V-49Q48 -72 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q47 29 109 41V-56Q48 -82 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q47 24 105 35V-63Q48 -92 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q34 24 92 22V-82Q35 -78 0 -7Z" fill="url(#page)" stroke="#ffdf83" stroke-width="1.4"/><path d="M15 1q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 11q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 21q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 31q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 41q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 51q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/></g><g transform="scale(1 1)"><path d="M0 80Q48 44 124 59L124 -37Q58 -51 0 -8Z" fill="#5c390e" stroke="#ffce52" stroke-width="3"/><path d="M0 74Q47 39 117 53V-42Q48 -62 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q47 34 113 47V-49Q48 -72 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q47 29 109 41V-56Q48 -82 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q47 24 105 35V-63Q48 -92 0 -7Z" fill="url(#page)" stroke="#8b5a16" stroke-width="1.4"/><path d="M0 74Q34 24 92 22V-82Q35 -78 0 -7Z" fill="url(#page)" stroke="#ffdf83" stroke-width="1.4"/><path d="M15 1q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 11q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 21q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 31q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 41q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/><path d="M15 51q24 -32 60 -37" stroke="#96600f" opacity=".72" stroke-width="1.8" fill="none"/></g><path d="M32 42l-1 44 8-10 8 4 1-47Z" fill="#c88212" stroke="#ffe8a7"/><path d="M0 -7V74" stroke="#754500" stroke-width="2"/></g><g transform="translate(265 90) scale(1.6)"><use href="#star" class="flame"/></g><g transform="translate(225 52) scale(0.7)"><use href="#star" class="flame"/></g><g transform="translate(287 119) scale(0.6)"><use href="#star" class="flame"/></g><g transform="translate(315 54) scale(1.05)"><use href="#star" class="flame"/></g><g transform="translate(247 130) scale(0.4)"><use href="#star" class="flame"/></g></g></svg></section>
+<div id="lower"><section class="card" id="try"><div class="row"><h2>给故事写个开头</h2><span class="badge">本机生成</span></div><p class="note">输入一句英文，金色是你的开头，后面由模型续写。</p>
+<form id="form"><input id="prompt" aria-label="英文故事开头" maxlength="90" value="Once upon a time" required><button id="go" class="primary" disabled>续写 →</button></form>
+<div id="paper" lang="en"><span id="seed"></span><span id="story"></span></div><div class="row"><span class="sub" id="hint">纯链上版 · 页面不含权重</span><button class="text" id="swap">换个开头 ↻</button></div></section>
+<section class="card" id="progress"><div class="row"><h2>BSC 分片记录</h2><span class="badge" id="source">未加载</span></div>
+<p class="note">每格代表一笔交易。第 24 笔是清单，记录了前 23 份的位置。从链上取回后，点击亮起的格子查看交易。</p><div id="cells"></div>
+<div class="row sub"><span id="status" role="status"></span><a id="download" hidden download="stories260K.zip">下载模型包 ↓</a></div><p id="warning" role="alert"></p>
+<div class="row line"><span class="sub">清单编号</span><code id="short"></code><button class="text" id="copy">复制完整编号</button></div></section></div>
+
+<details><summary>链上记录与文件指纹</summary><p id="explain">此版本默认读取 BSC 主网。节点可能记录 IP 和查询内容，历史交易可用性取决于节点。</p>清单交易哈希<br><code id="hash"></code><br>原包 SHA-256<br><code id="sha"></code><p id="proof"></p><p>公链保存模型数据，浏览器执行推理。页面不需要钱包。模型及分词器来自 karpathy/tinyllamas，下载包内附来源和许可。</p></details>
+<section id="vision" aria-labelledby="hope"><svg width="120" height="32" viewBox="0 0 120 32" aria-hidden="true"><use href="#star" x="60" y="16"/><path d="M8 16h29m46 0h29" stroke="#977636"/><circle cx="43" cy="16" r="1.5" fill="#ffd456"/><circle cx="77" cy="16" r="1.5" fill="#ffd456"/></svg>
+<h2 id="hope">愿星星之火，可以燎原。</h2>
+<p>stories260k 只是一次小小的尝试，想为开源模型的保存与分享提供一种思路。</p>
+<p>愿有一天，区块链能承载所有开源模型，让每个人都能自由地获取、运行和改进它们。</p>
+<p class="salute">致敬伟大的去中心化梦想，致敬每一位点火的人。</p></section>
+</main><footer><a href="https://github.com/111111194/stories260k" target="_blank" rel="noopener noreferrer">GitHub · 实验原理 ↗</a><span>stories260k · 仅适合英文短故事，可能重复或中途停下。</span><span>输入的文字只在你的浏览器里处理</span></footer>
+
+<script>
+const R={"manifest": "0xb5f6855be2565ca17561d0ebe8b29423feeef55f578d635c7b20eb74b966a26b", "sha256": "b94ef23e390d49edf4b0601fdcf12d4a46b7f66809e781a4ebd4ccf823f0b133", "size": 1102635, "to": "0x000000000000000000000000000000000000dEaD"},local64=''
+function build(zip){
+ const dv=new DataView(zip.buffer),decoder=new TextDecoder(),files={}
+ for(let i=0;dv.getUint32(i,true)===0x04034b50;){
+  let n=dv.getUint16(i+26,true),start=i+30+n+dv.getUint16(i+28,true),end=start+dv.getUint32(i+18,true)
+  files[decoder.decode(zip.subarray(i+30,i+30+n))]=zip.slice(start,end);i=end
+ }
+ let F=Float32Array,w=new F(files['stories260K.bin'].buffer,28),off=0
+ const take=n=>w.subarray(off,off+=n),E=take(32768),A=take(320),Q=take(20480),K=take(10240),V=take(10240),O=take(20480),B=take(320),W1=take(55040),W2=take(55040),W3=take(55040),Z=take(64)
+ let tok=files['tok512.bin'],t=new DataView(tok.buffer),v=[],score=[],ids=new Map()
+ for(let i=4;i<t.byteLength;){
+  score.push(t.getFloat32(i,true));let len=t.getInt32(i+4,true);i+=8
+  let str=decoder.decode(tok.subarray(i,i+len));ids.set(str,v.length);v.push(str);i+=len
+ }
+ function encode(s){
+  let a=[1,...Array.from(' '+s,c=>ids.get(c)??c.charCodeAt(0)+3)]
+  for(;;){
+   let best=-Infinity,k=-1,m
+   for(let j=0;j<a.length-1;j++){
+    let id=ids.get(v[a[j]]+v[a[j+1]])
+    if(score[id]>best){best=score[id];k=j;m=id}
+   }
+   if(k<0)return a;a.splice(k,2,m)
+  }
+ }
+ function mm(M,l,x,n=64){
+  let y=new F(n),p=l*x.length*n
+  for(let i=0;i<n;i++){let z=0;for(let j=0;j<x.length;j++)z+=M[p++]*x[j];y[i]=z}
+  return y
+ }
+ function norm(x,m,l){
+  let r=1/Math.sqrt(x.reduce((z,u)=>z+u*u,0)/64+1e-5)
+  return x.map((u,i)=>u*r*m[l*64+i])
+ }
+ function rotate(a,p){
+  for(let i=0;i<a.length;i+=2){
+   let angle=p/10000**((i%8)/8),c=Math.cos(angle),s=Math.sin(angle),u=a[i],b=a[i+1]
+   a[i]=u*c-b*s;a[i+1]=u*s+b*c
+  }
+  return a
+ }
+ return async function generate(prompt,write,steps=64){
+  let tokens=encode(prompt),cache=Array.from({length:5},()=>[]),text=''
+  for(let p=0;p<tokens.length+steps-1;p++){
+   let id=tokens[p]??nextToken,x=E.slice(id*64,id*64+64)
+   for(let l=0;l<5;l++){
+    let u=norm(x,A,l),q=rotate(mm(Q,l,u),p),a=new F(64),mem=cache[l]
+    mem.push([rotate(mm(K,l,u,32),p),mm(V,l,u,32)])
+    for(let h=0;h<8;h++){
+     let b=(h>>1)*8,j=h*8
+     let weights=mem.map(([k])=>{let z=0;for(let i=0;i<8;i++)z+=q[j+i]*k[b+i];return z/Math.sqrt(8)})
+     let max=Math.max(...weights),sum=0
+     for(let i=0;i<=p;i++)sum+=(weights[i]=Math.exp(weights[i]-max))
+     for(let i=0;i<=p;i++)for(let d=0;d<8;d++)a[j+d]+=weights[i]/sum*mem[i][1][b+d]
+    }
+    let y=mm(O,l,a);for(let i=0;i<64;i++)x[i]+=y[i]
+    u=norm(x,B,l);let f=mm(W1,l,u,172),g=mm(W3,l,u,172)
+    for(let i=0;i<172;i++)f[i]*=g[i]/(1+Math.exp(-f[i]))
+    y=mm(W2,l,f);for(let i=0;i<64;i++)x[i]+=y[i]
+   }
+   if(p<tokens.length-1)continue
+   let logits=mm(E,0,norm(x,Z,0),512)
+   var nextToken=logits.indexOf(Math.max(...logits))
+   if(nextToken<3)break
+   let piece=v[nextToken];if(/^<0x..>$/.test(piece))piece=String.fromCharCode(parseInt(piece.slice(3,5),16))
+   text+=piece;await write(text)
+  }
+  return text
+ }
+}
+
+const $=id=>document.getElementById(id),pause=n=>new Promise(r=>setTimeout(r,n)),cells=Array.from({length:24},(t,i)=>{
+ let a=document.createElement('a');a.textContent=i===23?'清单':String(i+1).padStart(2,'0');a.target='_blank';a.rel='noopener noreferrer';$('cells').append(a);return a
+})
+$('hash').textContent=R.manifest;$('short').textContent=R.manifest.slice(0,9)+'…'+R.manifest.slice(-6);$('sha').textContent=R.sha256
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(R.manifest);$('copy').textContent='已复制 ✓';setTimeout(()=>$('copy').textContent='复制完整编号',1800)}catch{window.prompt('复制清单编号',R.manifest)}}
+let infer,url,source='',writing=false,idx=0
+const check=ok=>{if(!ok)throw Error('校验未通过，已拒绝加载。')}
+async function loadZip(zip,live){
+ check(zip.length===R.size)
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',zip)),x=>x.toString(16).padStart(2,'0')).join('')
+ check(digest===R.sha256)
+ infer=build(zip);source=live?(chain===56?'主网已核验':'测试网已核验'):'内置副本'
+ $('source').textContent=source;$('status').textContent='✓ 23 份齐全 · 文件指纹一致'
+ $('proof').textContent=source+'与原包的指纹一致，共 1,102,635 字节。'
+ if(!live)$('status').textContent='副本已校验 · 尚未读取链上分片'
+ if(url)URL.revokeObjectURL(url)
+ $('download').href=url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));$('download').hidden=false
+ if(!writing)$('go').disabled=false
+}
+async function writeStory(){
+ if(!infer||writing)return
+ const p=$('prompt').value.trim()
+ if(!/^[ -~]+$/.test(p)||!/[a-z]/i.test(p)){$('hint').textContent='请用英文开头，例如 One sunny day';return}
+ writing=true;controls();for(let id of ['go','prompt','swap'])$(id).disabled=true
+ $('seed').textContent=p;$('story').textContent='';$('hint').textContent='正在本机续写…'
+ let origin=source
+ try{let s=await infer(p,async text=>{$('story').textContent=text;if(text.endsWith(' '))tone(750,.04,.012);await pause(24)})
+ let i=Math.max(s.lastIndexOf('.'),s.lastIndexOf('!'),s.lastIndexOf('?'))
+ if(i>20)$('story').textContent=s.slice(0,i+1)
+ $('hint').textContent=origin+' · 相同开头会得到相同故事'
+ }catch{$('hint').textContent='生成失败，请换个开头重试。'}
+ finally{writing=false;controls();for(let id of ['go','prompt','swap'])$(id).disabled=false}
+}
+$('form').onsubmit=e=>{e.preventDefault();writeStory()}
+$('swap').onclick=()=>{$('prompt').value=['One sunny day','A little cat','Tom and his dog','Once upon a time'][idx++%4];writeStory()}
+let ctx,active=false,last=0
+function tone(hz,len=.09,volume=.035,delay=0){
+ if(!active||!ctx)return
+ let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay
+ o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(volume,t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+len)
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+len+.01)
+}
+function chord(){[392,493.88,587.33,783.99].forEach((n,i)=>tone(n,.48,.045,.092*i))}
+$('sound').onclick=async()=>{
+ try{ctx??=new (window.AudioContext||window.webkitAudioContext)();active=!active
+ if(active){await ctx.resume();chord()}else await ctx.suspend()
+ $('sound').setAttribute('aria-pressed',active);$('soundLabel').textContent=active?'音效开':'音效关'
+ }catch{active=false;$('soundLabel').textContent='音效不可用'}
+}
+document.addEventListener('click',e=>{if(e.target.closest('button:not(#sound),summary,a'))tone(523,.12)})
+$('cells').onpointerover=e=>{if(e.target.matches('a')&&performance.now()-last>80){tone(392*2**((cells.indexOf(e.target)%8)/12),.09,.019);last=performance.now()}}
+function light(i){
+ let g=$('shard'+i);g.style.opacity=1;g.style.filter='drop-shadow(0 0 7px #ffc125) brightness(1.8)'
+ tone([392,440,494,587,659,784][i%6],.19,.026)
+}
+const testHash=R.manifest,chains={
+ 97:['bsc-prebsc-dataseed.bnbchain.org','bsc-testnet-dataseed.bnbchain.org','bsc-testnet.bnbchain.org'],
+ 56:['bsc-dataseed.bnbchain.org','bsc-dataseed-public.bnbchain.org']}
+let chain=97,busy=false
+function link(i,h){
+ let a=cells[i];a.className='ok';a.href='https://'+(chain===97?'testnet.':'')+'bscscan.com/tx/'+h;a.title=h
+}
+function selectNet(n,h){
+ chain=n;R.manifest=h
+ $('hash').textContent=h;$('short').textContent=h.slice(0,9)+'…'+h.slice(-6)
+ $('tag').textContent=n===97?'BSC TESTNET　/　链号 97':'BSC MAINNET　/　链号 56'
+ $('explain').textContent=(n===97?'当前使用 BSC 测试网。':'当前使用 BSC 主网清单。')+'节点可见 IP 地址及查询记录，取回取决于历史交易可用性。'
+ $('fetchBtn').textContent=n===97?'从测试网取回模型 ↓':'从主网取回模型 ↓'
+ $('status').textContent='等待取回 · 0 / 23'
+ cells.forEach((a,i)=>{a.className='';a.removeAttribute('href');a.title='';if(i<23)$('shard'+i).removeAttribute('style')})
+}
+function controls(){
+ for(let e of ['fetchBtn','custom','back','submitMain'])$(e).disabled=busy||writing
+ for(let e of ['go','swap','prompt'])$(e).disabled=busy||writing||!infer
+}
+async function attempt(server){
+ let stop=false
+ const rpc=async(method,...params)=>{
+  let res=await fetch('https://'+server,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(18000)})
+  if(!res.ok)throw Error()
+  let x=await res.json();if(x.result==null)throw Error();return x.result
+ }
+ async function read(h){
+  const [r,t]=await Promise.all([rpc('eth_getTransactionReceipt',h),rpc('eth_getTransactionByHash',h)])
+  check(r.status==='0x1'&&r.transactionHash===h&&t.hash===h&&r.blockHash&&r.blockHash===t.blockHash&&t.to.toLowerCase()===R.to.toLowerCase()&&Number(t.value)===0&&/^0x([a-f0-9]{2}){5,48009}$/i.test(t.input))
+  return Uint8Array.from(t.input.slice(2).match(/../g),b=>parseInt(b,16))
+ }
+ try{
+ check(Number(await rpc('eth_chainId'))===chain)
+ let d=new TextDecoder(),raw=await read(R.manifest)
+ check(d.decode(raw.slice(0,5))==='EMI1M')
+ let m=JSON.parse(d.decode(raw.slice(5)))
+ check(m.v===1&&m.chain_id===chain&&m.size===R.size&&m.sha256===R.sha256&&m.chunk_size===48000&&Array.isArray(m.transactions)&&m.transactions.length===23&&new Set(m.transactions).size===23&&m.transactions.every(h=>/^0x[a-f0-9]{64}$/.test(h)))
+ link(23,R.manifest);let zip=new Uint8Array(m.size),next=0,done=0
+ $('status').textContent='清单已核对，正在读取分片…'
+ async function worker(){
+  while(!stop&&next<23){
+   let i=next++,h=m.transactions[i],b=await read(h);if(stop)return
+   check(d.decode(b.slice(0,5))==='EMI1C'&&new DataView(b.buffer).getUint32(5)===i&&b.length===9+Math.min(48000,m.size-i*48000))
+   zip.set(b.subarray(9),i*48000);link(i,h);light(i);$('status').textContent='已取回 '+(++done)+' / 23 份'
+  }
+ }
+ await Promise.all([worker(),worker(),worker()]);await loadZip(zip,true)
+ }finally{stop=true}
+}
+async function fetchModel(n,h){
+ if(busy||writing)return
+ busy=true;controls();$('warning').textContent='';$('source').textContent='读取中';$('download').hidden=true
+ $('progress').scrollIntoView({block:'nearest',behavior:'smooth'})
+ let success=false
+ for(let [index,server] of chains[n].entries()){
+  selectNet(n,h);$('fetchBtn').textContent='正在取回…';$('status').textContent=(index?'切换备用节点 · ':'核对清单 · ')+server
+  try{await attempt(server);success=true;break}catch{}
+ }
+ busy=false;controls();$('fetchBtn').textContent=success?'重新取回模型 ↓':'重试取回 ↓'
+ if(success){chord();$('networkInfo').textContent=n===56?'主网清单和文件已核验。':'当前为测试网演示。';writeStory()}
+ else{
+  $('source').textContent=source||'未加载';$('status').textContent='未完成本次取回';$('download').hidden=!infer
+  $('warning').textContent='请检查清单哈希和节点连接，或稍后重试。'+(infer?'仍在使用'+source+'。':'没有加载模型。')
+  tone(174,.3)
+ }
+}
+$('fetchBtn').onclick=()=>fetchModel(chain,R.manifest)
+$('mainbtn').onclick=()=>{$('mainbox').hidden=!$('mainbox').hidden;$('mainbtn').setAttribute('aria-expanded',!$('mainbox').hidden);if(!$('mainbox').hidden)$('custom').focus()}
+$('custom').oninput=()=>$('custom').setCustomValidity('')
+$('entry').onsubmit=e=>{
+ e.preventDefault();let h=$('custom').value.trim().toLowerCase()
+ if(!/^0x[a-f0-9]{64}$/.test(h)||h===testHash){$('custom').setCustomValidity('请输入 BSC 主网清单交易哈希，不能使用测试网编号。');$('custom').reportValidity();return}
+ fetchModel(56,h)
+}
+$('back').onclick=()=>fetchModel(97,testHash)
+const primaryHash='0xa1365dcd81edeb61f1a120340a2aa17e4991528d5c4a2b0ac4d5f9e8c8c7ff35';$('custom').value=primaryHash;selectNet(56,primaryHash);controls()
+if(local64)loadZip(Uint8Array.from(atob(local64),c=>c.charCodeAt(0)),false).then(()=>{controls();writeStory()}).catch(()=>{$('hint').textContent='本地副本未通过校验，请从链上取回。'})
+else{$('seed').textContent='';$('story').textContent='取回模型并通过校验后，就能在本机写故事。';$('hint').textContent='纯链上版 · 页面不含权重';$('source').textContent='未加载';$('jump').textContent='查看分片 ↘';$('jump').href='#progress'}
+
+</script></html>
